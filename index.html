@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <!-- Sayfanın karakter seti (Türkçe karakterler için) -->
+    <meta charset="utf-8">
+
+    <!-- Tarayıcı sekmesinde görünen başlık -->
+    <title>Araç Fiyat Tahmini</title>
+
+    <!-- Sayfa içi CSS (harici dosya kullanmadık, basit olsun diye) -->
+    <style>
+
+        /* Sayfanın genel görünümü */
+        body {
+            margin: 0;  /* Tarayıcı varsayılan boşluklarını kaldırır */
+            font-family: Arial, Helvetica, sans-serif;  /* Yazı tipi */
+            background: linear-gradient(135deg, #1d2671, #c33764); /* Arka plan gradyanı */
+            min-height: 100vh;  /* Sayfanın tamamını kaplasın */
+            display: flex;
+            justify-content: center; /* Yatay ortalama */
+            align-items: center;     /* Dikey ortalama */
+        }
+
+        /* Formu taşıyan ana kutu */
+        .container {
+            background: #ffffff; /* Beyaz arka plan */
+            width: 420px;        /* Sabit genişlik */
+            padding: 30px;       /* İç boşluk */
+            border-radius: 12px; /* Köşeleri yuvarla */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25); /* Gölge efekti */
+        }
+
+        /* Başlık stili */
+        h2 {
+            text-align: center; /* Ortala */
+            margin-bottom: 25px;
+            color: #1d2671;
+        }
+
+        /* Form etiketleri (label) */
+        label {
+            font-weight: bold;
+            display: block; /* Alt alta gelsin */
+            margin-top: 12px;
+            color: #333;
+        }
+
+        /* Input ve select alanları */
+        input, select {
+            width: 100%;     /* Kutunun tamamını kaplasın */
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        /* Input veya select seçildiğinde */
+        input:focus, select:focus {
+            outline: none;               /* Mavi çerçeveyi kaldır */
+            border-color: #c33764;       /* Özel renk */
+        }
+
+        /* Tahmin Et butonu */
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* Buton hover efekti */
+        button:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        /* Tahmin sonucunun gösterildiği alan */
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            text-align: center;
+            background: #f0f0f0;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #1d2671;
+        }
+
+        /* Sayfa altındaki küçük açıklama */
+        .footer {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Ana kutu -->
+<div class="container">
+
+    <!-- Sayfa başlığı -->
+    <h2>🚗 Araç Fiyat Tahmini</h2>
+
+    <!-- Kullanıcıdan veri almak için form -->
+    <!-- method="POST" → Flask tarafında POST ile yakalanır -->
+    <form method="POST">
+
+        <label>Model Yılı</label>
+        <input type="number" name="year" required>
+        <!-- name="year" → app.py içindeki request.form["year"] -->
+
+        <label>Kilometre</label>
+        <input type="number" name="km_driven" required>
+
+        <label>Motor Hacmi (cc)</label>
+        <input type="number" name="engine" required>
+
+        <label>Maksimum Güç (hp)</label>
+        <input type="number" name="max_power" required>
+
+        <label>Yakıt Türü</label>
+        <select name="fuel_enc">
+            <!-- value değerleri modelde kullanılan kodlardır -->
+            <option value="0">Dizel</option>
+            <option value="1">Benzin</option>
+        </select>
+
+        <label>Vites Türü</label>
+        <select name="transmission_enc">
+            <option value="0">Manuel</option>
+            <option value="1">Otomatik</option>
+        </select>
+
+        <label>Sahiplik Durumu</label>
+        <select name="owner_enc">
+            <option value="1">1. Sahip</option>
+            <option value="2">2. Sahip</option>
+            <option value="3">3. Sahip</option>
+            <option value="4">4 ve Üzeri Sahip</option>
+        </select>
+
+        <!-- Formu gönderme butonu -->
+        <button type="submit">Tahmin Et</button>
+    </form>
+
+    <!-- Flask'tan gelen prediction varsa sonucu göster -->
+    {% if prediction is not none %}
+    <div class="result">
+        Tahmini Araç Fiyatı:<br>
+        {{ prediction }} TL
+    </div>
+    {% endif %}
+
+    <!-- Alt bilgi -->
+    <div class="footer">
+        Multiple Linear Regression • Flask
+    </div>
+</div>
+
+</body>
+</html>
